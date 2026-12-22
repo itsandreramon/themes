@@ -1,0 +1,24 @@
+# Cursor Darker — Deeper obsidian charcoal middle ground with richer Cursor Dark hues.
+background = #0e0e10
+foreground = #ececf0
+cursor-color = #f8f8fc
+cursor-text = #0e0e10
+selection-background = #1f3b5c
+selection-foreground = #ececf0
+
+palette = 0=#222228
+palette = 1=#f24977
+palette = 2=#3ebc71
+palette = 3=#e49d30
+palette = 4=#76ace0
+palette = 5=#c894c2
+palette = 6=#7acadc
+palette = 7=#e2e2e8
+palette = 8=#8e8e98
+palette = 9=#ff7894
+palette = 10=#61c78a
+palette = 11=#f8b65a
+palette = 12=#8ac0fd
+palette = 13=#eb88e2
+palette = 14=#6fd9d3
+palette = 15=#ffffff

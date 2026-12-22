@@ -1,0 +1,24 @@
+# Cursor Dark — Official Cursor Dark (Anysphere Dark) charcoal palette.
+background = #181818
+foreground = #e4e4e4
+cursor-color = #f0f0f0
+cursor-text = #181818
+selection-background = #233852
+selection-foreground = #e4e4e4
+
+palette = 0=#2a2a2e
+palette = 1=#e34671
+palette = 2=#3fa266
+palette = 3=#d2943e
+palette = 4=#81a1c1
+palette = 5=#b48ead
+palette = 6=#88c0d0
+palette = 7=#d6d6dd
+palette = 8=#85858e
+palette = 9=#fc6b83
+palette = 10=#70b489
+palette = 11=#f1b467
+palette = 12=#87c3ff
+palette = 13=#e394dc
+palette = 14=#82d2ce
+palette = 15=#ffffff

@@ -1,0 +1,24 @@
+<idea-plugin>
+    <id>com.local.theme.cursor.dark</id>
+    <name>Cursor Dark</name>
+    <version>1.2.0</version>
+    <vendor>Local</vendor>
+
+    <description><![CDATA[
+    Dark charcoal, obsidian darker, and high-contrast OLED black IntelliJ IDEA and
+    Android Studio themes mirroring the official Cursor Dark (Anysphere Dark) palette,
+    designed for the New UI and Islands UI with matching editor color schemes tailored
+    for Kotlin and Swift development. Includes Cursor Dark, Cursor Darker, and Cursor
+    Dark High Contrast.
+    ]]></description>
+
+    <idea-version since-build="241"/>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <themeProvider id="cursor-dark" path="/themes/cursor-dark.theme.json"/>
+        <themeProvider id="cursor-darker" path="/themes/cursor-darker.theme.json"/>
+        <themeProvider id="cursor-dark-high-contrast" path="/themes/cursor-dark-high-contrast.theme.json"/>
+    </extensions>
+</idea-plugin>
