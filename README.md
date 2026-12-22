@@ -12,11 +12,13 @@ Personal Cursor Dark (`Anysphere Dark`) theme variants for **IntelliJ IDEA / And
 
 ## IntelliJ IDEA / Android Studio (`intellij/`)
 
-Builds a single plugin JAR bundling all three UI themes and matching editor color schemes (tailored for Kotlin, Jetpack Compose, and Swift), plus standalone `.icls` color schemes.
+Download `cursor-dark-intellij-theme.jar` (or standalone `.icls` files) from [GitHub Releases](https://github.com/itsandreramon/themes/releases), or build locally:
 
 ```bash
 ./intellij/build.sh
 ```
+
+To publish a new release, update `<version>` in `intellij/src/META-INF/plugin.xml` and push a matching `v<version>` tag (or trigger the **Build and Release Themes** workflow manually).
 
 This outputs to `intellij/dist/` (or pass a custom output directory as the first argument):
 - `cursor-dark-intellij-theme.jar` — install via **Settings → Plugins → Gear icon → Install Plugin from Disk...**, then select the theme under **Settings → Appearance & Behavior → Appearance**.
