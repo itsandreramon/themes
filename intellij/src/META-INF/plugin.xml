@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.local.theme.cursor.dark</id>
     <name>Cursor Dark</name>
-    <version>1.2.0</version>
+    <version>1.0.0</version>
     <vendor>Local</vendor>
 
     <description><![CDATA[

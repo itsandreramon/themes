@@ -18,7 +18,7 @@ Download `cursor-dark-intellij-theme.jar` (or standalone `.icls` files) from [Gi
 ./intellij/build.sh
 ```
 
-To publish a new release, update `<version>` in `intellij/src/META-INF/plugin.xml` and push a matching `v<version>` tag (or trigger the **Build and Release Themes** workflow manually).
+Every push to `main` automatically builds and publishes a GitHub Release versioned `1.0.<commit-count>`.
 
 This outputs to `intellij/dist/` (or pass a custom output directory as the first argument):
 - `cursor-dark-intellij-theme.jar` — install via **Settings → Plugins → Gear icon → Install Plugin from Disk...**, then select the theme under **Settings → Appearance & Behavior → Appearance**.
