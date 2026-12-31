@@ -1,0 +1,25 @@
+<idea-plugin>
+    <id>com.local.theme.github</id>
+    <name>GitHub</name>
+    <version>1.0.0</version>
+    <vendor>Local</vendor>
+
+    <description><![CDATA[
+    Official GitHub Primer dark, dimmed, high-contrast, and light IntelliJ IDEA and
+    Android Studio themes designed for the New UI and Islands UI with faithful GitHub
+    (Prettylights) editor syntax highlighting tailored for Kotlin, Swift, Java, Python,
+    TypeScript/JavaScript, and more. Includes GitHub Dark Default, GitHub Dark Dimmed,
+    GitHub Dark High Contrast, and GitHub Light Default.
+    ]]></description>
+
+    <idea-version since-build="241"/>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <themeProvider id="github-dark-default" path="/themes/github-dark-default.theme.json"/>
+        <themeProvider id="github-dark-dimmed" path="/themes/github-dark-dimmed.theme.json"/>
+        <themeProvider id="github-dark-high-contrast" path="/themes/github-dark-high-contrast.theme.json"/>
+        <themeProvider id="github-light-default" path="/themes/github-light-default.theme.json"/>
+    </extensions>
+</idea-plugin>

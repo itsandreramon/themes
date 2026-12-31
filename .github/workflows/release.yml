@@ -37,29 +37,43 @@ jobs:
       - name: Validate theme JSON and XML
         run: |
           python3 - <<'EOF'
-          import glob, json, xml.etree.ElementTree as ET
+          import glob, json, os, xml.etree.ElementTree as ET
 
-          for path in sorted(glob.glob("intellij/src/themes/*.theme.json")):
+          for path in sorted(glob.glob("intellij/*/themes/*.theme.json")):
               with open(path, encoding="utf-8") as f:
-                  json.load(f)
+                  data = json.load(f)
+              plugin_root = os.path.dirname(os.path.dirname(path))
+              scheme = data.get("editorScheme", "").lstrip("/")
+              if scheme and not os.path.isfile(os.path.join(plugin_root, scheme)):
+                  raise SystemExit(f"Missing editorScheme {scheme} referenced by {path}")
               print(f"OK JSON: {path}")
 
-          for path in ["intellij/src/META-INF/plugin.xml"] + sorted(glob.glob("intellij/src/themes/*.xml")):
+          for path in sorted(glob.glob("intellij/*/META-INF/plugin.xml")):
+              root = ET.parse(path).getroot()
+              plugin_root = os.path.dirname(os.path.dirname(path))
+              for tp in root.findall(".//themeProvider"):
+                  tp_path = tp.attrib["path"].lstrip("/")
+                  if not os.path.isfile(os.path.join(plugin_root, tp_path)):
+                      raise SystemExit(f"Missing themeProvider {tp_path} referenced by {path}")
+              print(f"OK XML:  {path}")
+
+          for path in sorted(glob.glob("intellij/*/themes/*.xml")):
               ET.parse(path)
               print(f"OK XML:  {path}")
           EOF
 
-      - name: Build IntelliJ plugin JAR and color schemes
+      - name: Build IntelliJ plugin JARs and color schemes
         env:
           PLUGIN_VERSION: ${{ steps.version.outputs.version }}
         run: |
           ./intellij/build.sh
           jar tf intellij/dist/cursor-dark-intellij-theme.jar
+          jar tf intellij/dist/github-intellij-theme.jar
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: cursor-dark-intellij-theme-${{ steps.version.outputs.version }}
+          name: intellij-themes-${{ steps.version.outputs.version }}
           path: intellij/dist/*
 
       - name: Publish GitHub Release
@@ -69,19 +83,21 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          ASSETS=(
+            "intellij/dist/cursor-dark-intellij-theme.jar"
+            "intellij/dist/Cursor Dark.icls"
+            "intellij/dist/Cursor Darker.icls"
+            "intellij/dist/Cursor Dark High Contrast.icls"
+            "intellij/dist/github-intellij-theme.jar"
+            "intellij/dist/GitHub Dark Default.icls"
+            "intellij/dist/GitHub Dark Dimmed.icls"
+            "intellij/dist/GitHub Dark High Contrast.icls"
+            "intellij/dist/GitHub Light Default.icls"
+          )
           if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release upload "${TAG}" \
-              "intellij/dist/cursor-dark-intellij-theme.jar" \
-              "intellij/dist/Cursor Dark.icls" \
-              "intellij/dist/Cursor Darker.icls" \
-              "intellij/dist/Cursor Dark High Contrast.icls" \
-              --clobber
+            gh release upload "${TAG}" "${ASSETS[@]}" --clobber
           else
-            gh release create "${TAG}" \
-              "intellij/dist/cursor-dark-intellij-theme.jar" \
-              "intellij/dist/Cursor Dark.icls" \
-              "intellij/dist/Cursor Darker.icls" \
-              "intellij/dist/Cursor Dark High Contrast.icls" \
-              --title "Cursor Dark Themes ${VERSION}" \
+            gh release create "${TAG}" "${ASSETS[@]}" \
+              --title "Themes ${VERSION}" \
               --generate-notes
           fi
